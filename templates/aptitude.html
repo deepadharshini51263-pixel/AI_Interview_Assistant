@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Aptitude Practice{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-brain header-icon"></i>Aptitude Practice</h1>
+    <p>Build your logical reasoning skills</p>
+</div>
+
+
+{% if error %}
+
+<div class="alert-error">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span>{{ error }}</span>
+</div>
+
+{% endif %}
+
+
+{% if not questions %}
+
+<!-- =====================================================
+     START SCREEN
+===================================================== -->
+
+<div class="panel page-panel start-panel">
+
+    <div class="start-icon"><i class="fa-solid fa-brain"></i></div>
+
+    <h2>Ready to test your aptitude?</h2>
+
+    <p class="muted-text">
+        Questions will be generated dynamically using Ollama AI.
+    </p>
+
+    <form action="/aptitude/start" method="POST">
+
+        <div class="field">
+            <label class="field-label" for="difficulty">Select Difficulty</label>
+
+            <select name="difficulty" id="difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-block">
+            <i class="fa-solid fa-brain"></i>
+            Generate Aptitude Test
+        </button>
+
+    </form>
+
+</div>
+
+
+{% else %}
+
+<!-- =====================================================
+     QUESTIONS
+===================================================== -->
+
+<form action="/aptitude/result" method="POST" class="test-form">
+
+    {% for q in questions %}
+
+    {% set question_index = loop.index0 %}
+
+    <div class="question-card">
+
+        <div class="question-head">
+
+            <span class="q-num">{{ loop.index }}</span>
+
+            <h3>{{ q.question }}</h3>
+
+        </div>
+
+        <!-- SPEAK QUESTION BUTTON -->
+
+        <button type="button"
+                class="btn btn-outline btn-sm"
+                onclick="speakQuestion(this)"
+                data-question="{{ q.question|e }}">
+            <i class="fa-solid fa-volume-high"></i>
+            Speak Question
+        </button>
+
+        <div class="options">
+
+            {% for option in q.options %}
+
+            <label class="option"
+                   for="q{{ question_index }}_{{ loop.index0 }}">
+
+                <input type="radio"
+                       name="q{{ question_index }}"
+                       value="{{ option }}"
+                       id="q{{ question_index }}_{{ loop.index0 }}"
+                       required>
+
+                <span>{{ option }}</span>
+
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <button type="submit" class="btn btn-block">
+        <i class="fa-solid fa-paper-plane"></i>
+        Submit Aptitude Test
+    </button>
+
+</form>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- =====================================================
+     TEXT TO SPEECH
+===================================================== -->
+
+<script>
+
+function speakQuestion(button) {
+
+    // Stop previous speech
+    window.speechSynthesis.cancel();
+
+    // Get question text
+    const question = button.getAttribute("data-question");
+
+    // Create speech
+    const speech = new SpeechSynthesisUtterance(question);
+
+    // English voice settings
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    // Speak
+    window.speechSynthesis.speak(speech);
+
+}
+
+</script>
+
+{% endblock %}

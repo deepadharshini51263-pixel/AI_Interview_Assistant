@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AI Interview Dashboard{% endblock %}</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR  (shared by every page)
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-logo">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+
+        <div class="brand-text">
+            <h2>AI <span>Interview</span></h2>
+            <span class="sub">Preparation Assistant</span>
+        </div>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="sidebar-menu">
+
+        <a href="/dashboard" class="menu-item {% if request.path == '/dashboard' %}active{% endif %}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/history" class="menu-item {% if request.path == '/history' %}active{% endif %}">
+            <i class="fa-regular fa-clock"></i>
+            <span>Interview History</span>
+        </a>
+
+        <a href="/communication" class="menu-item {% if request.path == '/communication' %}active{% endif %}">
+            <i class="fa-regular fa-comments"></i>
+            <span>Communication Coach</span>
+        </a>
+
+        <a href="/aptitude" class="menu-item {% if request.path == '/aptitude' %}active{% endif %}">
+            <i class="fa-solid fa-brain"></i>
+            <span>Aptitude Practice</span>
+        </a>
+
+        <a href="/upload" class="menu-item {% if request.path == '/upload' %}active{% endif %}">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Upload Resume</span>
+        </a>
+
+    </nav>
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+        <div class="rocket"><i class="fa-solid fa-rocket"></i></div>
+        <h3>Better Preparation</h3>
+        <h3>Brighter <span class="grad">Future</span></h3>
+        <div class="heart"><i class="fa-solid fa-heart"></i></div>
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN AREA
+===================================================== -->
+
+
+<!-- =====================================================
+     MAIN AREA
+===================================================== -->
+
+<main class="main-content">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="online-status">
+            <span class="online-dot"></span>
+            AI Assistant Online
+        </div>
+
+        <div class="top-right">
+
+            <button class="theme-button" title="Theme">
+                <i class="fa-regular fa-sun"></i>
+            </button>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>Welcome back, <strong>{{ username|default('DD') }}</strong></span>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <section class="dashboard-container">
+
+        {% block content %}{% endblock %}
+
+    </section>
+
+</main>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

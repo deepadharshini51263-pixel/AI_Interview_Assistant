@@ -1,130 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Interview</title>
+    <title>AI Interview Session</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .interview-card {
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+            padding: 35px;
+        }
+
+        .question-box {
+            background: #f8f9fa;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 25px;
+        }
+
+        .voice-btn {
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .recording-active {
+            animation: pulse 1.5s infinite;
+            background-color: #dc3545 !important;
+            border-color: #dc3545 !important;
+            color: white !important;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+
+        .timer-badge {
+            font-size: 1rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
-
-    <div class="card shadow-lg p-5">
-
-        <h1 class="text-center text-primary">
-            AI Interview Preparation Assistant
-        </h1>
-
-        <hr>
-
-        <div class="row text-center">
-
-            <div class="col-md-3">
-                <h5>Role</h5>
-                <p>{{ role }}</p>
-            </div>
-
-            <div class="col-md-3">
-                <h5>Difficulty</h5>
-                <p>{{ level }}</p>
-            </div>
-
-            <div class="col-md-3">
-                <h5>Mode</h5>
-                <p>{{ mode }}</p>
-            </div>
-
-            <div class="col-md-3">
-                <h5>Timer</h5>
-
-                <h3 class="text-danger">
-                    <span id="countdown">{{ timer }}</span> Seconds
-                </h3>
-
-            </div>
-
+<div class="container">
+    <div class="card interview-card">
+        
+        <!-- HEADER / PROGRESS -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="badge bg-primary fs-6">Question {{ q_num }} of {{ total_q }}</span>
+            <span class="badge bg-secondary timer-badge" id="timerBadge">⏱️ Time Left: <span id="timerSecs">60</span>s</span>
         </div>
 
-        <hr>
+        <!-- QUESTION TEXT -->
+        <div class="question-box d-flex justify-content-between align-items-center">
+            <span id="questionText">{{ question }}</span>
+            <button class="btn btn-outline-primary ms-3" onclick="speakQuestion()" title="Replay Question Voice">
+                🔊 Listen
+            </button>
+        </div>
 
-        <form action="/result" method="POST">
-
-            {% for q in questions %}
-
-            <div class="card mb-4">
-
-                <div class="card-body">
-
-                    <h4 class="text-primary">
-                        Question {{ loop.index }}
-                    </h4>
-
-                    <p>{{ q }}</p>
-
-                    <input type="hidden"
-                           name="question"
-                           value="{{ q }}">
-
-                    <textarea
-                        class="form-control"
-                        name="answer{{ loop.index }}"
-                        rows="5"
-                        placeholder="Type your answer here..."
-                        required></textarea>
-
+        <!-- ANSWER FORM -->
+        <form id="interviewForm" action="/interview" method="POST">
+            
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="answer" class="form-label fw-bold me-2">Your Answer:</label>
+                    
+                    <!-- VOICE MIC CONTROL -->
+                    <button type="button" id="micBtn" class="btn btn-outline-danger voice-btn" onclick="toggleSpeechRecognition()">
+                        🎤 Speak Answer
+                    </button>
                 </div>
 
+                <textarea 
+                    name="answer" 
+                    id="answerTextarea" 
+                    class="form-control" 
+                    rows="6" 
+                    placeholder="Type your answer here or click 'Speak Answer' to talk into your microphone..." 
+                    required></textarea>
             </div>
 
-            {% endfor %}
-
-            <div class="d-grid">
-
-                <button
-                    type="submit"
-                    class="btn btn-success btn-lg">
-
-                    Submit Interview
-
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <small id="statusText" class="text-muted">Status: Ready</small>
+                <button type="submit" class="btn btn-success btn-lg px-4">
+                    Submit Answer & Next →
                 </button>
-
             </div>
 
         </form>
 
     </div>
-
 </div>
 
 <script>
+    // -------------------------------------------------------------
+    // 1. TEXT-TO-SPEECH (Reads the Question Aloud)
+    // -------------------------------------------------------------
+    function speakQuestion() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel(); // Stop any ongoing speech
+            
+            const questionText = document.getElementById("questionText").innerText;
+            const utterance = new SpeechSynthesisUtterance(questionText);
+            
+            utterance.rate = 0.95; // Slightly slower natural pace
+            utterance.pitch = 1.0;
+            utterance.lang = 'en-US';
 
-let timeLeft = parseInt(document.getElementById("countdown").innerText);
+            utterance.onstart = function() {
+                document.getElementById("statusText").innerText = "Status: AI is reading question...";
+            };
 
-const timer = setInterval(function () {
+            utterance.onend = function() {
+                document.getElementById("statusText").innerText = "Status: Ready for your answer";
+            };
 
-    document.getElementById("countdown").innerText = timeLeft;
-
-    timeLeft--;
-
-    if (timeLeft < 0) {
-
-        clearInterval(timer);
-
-        alert("Time is up! Interview will be submitted automatically.");
-
-        document.forms[0].submit();
-
+            window.speechSynthesis.speak(utterance);
+        } else {
+            console.warn("Text-to-Speech is not supported in this browser.");
+        }
     }
 
-}, 1000);
+    // Automatically speak question on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        // Small delay to ensure browser speech engine is ready
+        setTimeout(speakQuestion, 500);
+    });
 
+    // -------------------------------------------------------------
+    // 2. SPEECH-TO-TEXT (Voice Dictation for Answer)
+    // -------------------------------------------------------------
+    let recognition = null;
+    let isRecording = false;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onresult = function(event) {
+            let finalTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript + ' ';
+                }
+            }
+            if (finalTranscript !== '') {
+                const textarea = document.getElementById("answerTextarea");
+                textarea.value += finalTranscript;
+            }
+        };
+
+        recognition.onerror = function(event) {
+            console.error("Speech recognition error:", event.error);
+            stopRecording();
+            document.getElementById("statusText").innerText = "Microphone error: " + event.error;
+        };
+
+        recognition.onend = function() {
+            if (isRecording) {
+                stopRecording();
+            }
+        };
+    } else {
+        const micBtn = document.getElementById("micBtn");
+        micBtn.disabled = true;
+        micBtn.innerText = "🎤 Voice Input Not Supported";
+    }
+
+    function toggleSpeechRecognition() {
+        if (!recognition) {
+            alert("Speech Recognition API is not supported in your current browser. Please use Chrome or Edge.");
+            return;
+        }
+
+        if (isRecording) {
+            stopRecording();
+        } else {
+            startRecording();
+        }
+    }
+
+    function startRecording() {
+        // Stop question voice if active
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        try {
+            recognition.start();
+            isRecording = true;
+            const micBtn = document.getElementById("micBtn");
+            micBtn.classList.add("recording-active");
+            micBtn.innerText = "🛑 Stop Recording";
+            document.getElementById("statusText").innerText = "Status: Listening... Speak into your mic.";
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function stopRecording() {
+        if (recognition && isRecording) {
+            recognition.stop();
+        }
+        isRecording = false;
+        const micBtn = document.getElementById("micBtn");
+        micBtn.classList.remove("recording-active");
+        micBtn.innerText = "🎤 Speak Answer";
+        document.getElementById("statusText").innerText = "Status: Recording stopped";
+    }
+
+    // -------------------------------------------------------------
+    // 3. OPTIONAL TIMER COUNTDOWN
+    // -------------------------------------------------------------
+    let timeLeft = 60;
+    const timerElem = document.getElementById("timerSecs");
+    
+    const countdown = setInterval(() => {
+        timeLeft--;
+        if (timerElem) timerElem.innerText = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            stopRecording();
+            // Optional: Auto submit form when timer reaches 0
+            // document.getElementById("interviewForm").submit();
+        }
+    }, 1000);
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block title %}AI Interview Dashboard{% endblock %}
+
+{% block content %}
+
+        <!-- =============================================
+             HERO
+        ============================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <h1>Welcome back, <span>👋</span></h1>
+
+                <p>Ready for your next AI-powered interview?</p>
+
+                <a href="/interview" class="start-button">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Start AI Interview</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <div class="hero-features">
+
+                    <span><i class="fa-solid fa-bullseye f-pink"></i>Personalized Questions</span>
+
+                    <div class="feature-line"></div>
+
+                    <span><i class="fa-solid fa-wand-magic-sparkles f-cyan"></i>Smart Evaluation</span>
+
+                    <div class="feature-line"></div>
+
+                    <span><i class="fa-solid fa-chart-line f-blue"></i>Track Progress</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROBOT AREA -->
+
+            <div class="robot-area">
+
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+
+                <span class="particle particle-1"></span>
+                <span class="particle particle-2"></span>
+                <span class="particle particle-3"></span>
+                <span class="particle particle-4"></span>
+
+                <div class="speech-bubble">
+                    <span>Let's crack</span>
+                    <strong>your interview! ✨</strong>
+                </div>
+
+                <div class="robot">
+
+                    <div class="antenna">
+                        <div class="antenna-ball"></div>
+                    </div>
+
+                    <div class="robot-head">
+
+                        <div class="robot-ear left-ear"></div>
+                        <div class="robot-ear right-ear"></div>
+
+                        <div class="robot-face">
+                            <div class="robot-eye left-eye"></div>
+                            <div class="robot-eye right-eye"></div>
+                            <div class="robot-smile"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="robot-body">
+                        <div class="robot-chest"></div>
+                    </div>
+
+                    <div class="robot-arm left-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+
+                    <div class="robot-arm right-arm">
+                        <div class="robot-hand"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             STAT CARDS
+        ============================================== -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card blue-card">
+                <div class="stat-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                <div class="stat-content">
+                    <span>Interviews Completed</span>
+                    <strong>{{ total_interviews|default(0) }}</strong>
+                    <small><i class="fa-solid fa-arrow-up"></i>0% from last time</small>
+                </div>
+            </div>
+
+            <div class="stat-card purple-card">
+                <div class="stat-icon"><i class="fa-solid fa-question"></i></div>
+                <div class="stat-content">
+                    <span>Questions Attempted</span>
+                    <strong>{{ total_questions|default(0) }}</strong>
+                    <small><i class="fa-solid fa-arrow-up"></i>0% from last time</small>
+                </div>
+            </div>
+
+            <div class="stat-card cyan-card">
+                <div class="stat-icon"><i class="fa-regular fa-star"></i></div>
+                <div class="stat-content">
+                    <span>Average Score</span>
+                    <strong>{{ average_score|default(0) }}%</strong>
+                    <small><i class="fa-solid fa-arrow-up"></i>0% from last time</small>
+                </div>
+            </div>
+
+            <div class="stat-card pink-card">
+                <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="stat-content">
+                    <span>Best Score</span>
+                    <strong>{{ best_score|default(0) }}%</strong>
+                    <small><i class="fa-solid fa-arrow-up"></i>0% from last time</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             THREE COLUMN SECTION
+        ============================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- PRACTICE -->
+
+            <div class="panel practice-panel">
+
+                <div class="panel-heading">
+                    <div class="panel-icon blue-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div>
+                        <h2>Practice</h2>
+                        <p>Choose what you want to practice today</p>
+                    </div>
+                </div>
+
+                <a href="/interview" class="practice-item interview-item">
+                    <div class="practice-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="practice-text">
+                        <strong>AI Interview</strong>
+                        <span>Get personalized interview questions</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="/communication" class="practice-item communication-item">
+                    <div class="practice-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="practice-text">
+                        <strong>Communication Coach</strong>
+                        <span>Improve your English communication</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="/aptitude" class="practice-item aptitude-item">
+                    <div class="practice-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div class="practice-text">
+                        <strong>Aptitude Practice</strong>
+                        <span>Build your logical reasoning skills</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="/history" class="practice-item history-item">
+                    <div class="practice-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div class="practice-text">
+                        <strong>Interview History</strong>
+                        <span>View your past performance</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- COMMUNICATION COACH -->
+
+            <div class="panel communication-panel">
+
+                <div class="panel-heading">
+                    <div class="panel-icon purple-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div>
+                        <h2>Communication Coach</h2>
+                        <p>Practice English naturally with your AI coach</p>
+                    </div>
+                </div>
+
+                <div class="communication-content">
+
+                    <div class="communication-list">
+                        <div><i class="fa-solid fa-check"></i>Natural English conversation</div>
+                        <div><i class="fa-solid fa-check"></i>Grammar correction</div>
+                        <div><i class="fa-solid fa-check"></i>Vocabulary suggestions</div>
+                        <div><i class="fa-solid fa-check"></i>Fluency improvement</div>
+                        <div><i class="fa-solid fa-check"></i>Confidence improvement</div>
+                    </div>
+
+                    <div class="coach-visual">
+                        <div class="coach-bubble">•••</div>
+                        <div class="coach-mic"><i class="fa-solid fa-microphone"></i></div>
+                    </div>
+
+                </div>
+
+                <a href="/communication" class="coach-button">
+                    Start Conversation
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="right-column">
+
+                <!-- PROGRESS -->
+
+                <div class="panel progress-panel">
+
+                    <div class="panel-heading">
+                        <div class="panel-icon cyan-icon"><i class="fa-solid fa-chart-column"></i></div>
+                        <div>
+                            <h2>Your Progress</h2>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-title">Interview Performance</div>
+
+                        <div class="progress-row">
+                            <div class="progress-bar">
+                                <div class="progress-fill interview-progress"
+                                     style="width: {{ average_score|default(0) }}%;"></div>
+                            </div>
+                            <strong>{{ average_score|default(0) }}%</strong>
+                        </div>
+
+                        <span class="progress-note">
+                            Average interview score: <b>{{ average_score|default(0) }}%</b>
+                        </span>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-title">Communication Skills</div>
+
+                        <div class="progress-row">
+                            <div class="progress-bar">
+                                <div class="progress-fill communication-progress"
+                                     style="width: {{ communication_score|default(0) }}%;"></div>
+                            </div>
+                            <strong>{{ communication_score|default(0) }}%</strong>
+                        </div>
+
+                        <span class="progress-note">
+                            Communication score: <b>{{ communication_score|default(0) }}%</b>
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT INTERVIEW -->
+
+                <div class="panel recent-panel">
+
+                    <div class="recent-heading">
+
+                        <div class="recent-title">
+                            <div class="recent-icon"><i class="fa-regular fa-file-lines"></i></div>
+                            <h2>Recent Interview</h2>
+                        </div>
+
+                        <a href="/history">View History →</a>
+
+                    </div>
+
+                    <div class="recent-empty">
+                        <div class="recent-document"><i class="fa-regular fa-file-lines"></i></div>
+                        <strong>No interviews completed yet</strong>
+                        <p>Start your first AI interview to see your performance here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             QUICK ACTIONS
+        ============================================== -->
+
+        <section class="quick-actions">
+
+            <div class="quick-title">
+                <div class="quick-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Jump into your next step</p>
+                </div>
+            </div>
+
+            <div class="quick-buttons">
+
+                <a href="/upload" class="quick-button blue-quick">
+                    <span class="qb-icon"><i class="fa-regular fa-file-lines"></i></span>
+                    <strong>Manage Resume</strong>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="/interview" class="quick-button purple-quick">
+                    <span class="qb-icon"><i class="fa-solid fa-bullseye"></i></span>
+                    <strong>Start Interview</strong>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="/communication" class="quick-button cyan-quick">
+                    <span class="qb-icon"><i class="fa-regular fa-comments"></i></span>
+                    <strong>Practice English</strong>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+{% endblock %}

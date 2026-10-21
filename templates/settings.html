@@ -1,80 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interview Settings</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            max-width: 850px;
+            margin: 60px auto;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            padding: 35px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .resume-status {
+            background: #e8f7ee;
+            border: 1px solid #b8e5c8;
+            color: #198754;
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .form-select, .form-control {
+            min-height: 48px;
+            border-radius: 10px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-card {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .radio-card input {
+            display: none;
+        }
+
+        .radio-card label {
+            display: block;
+            text-align: center;
+            padding: 14px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .radio-card label:hover {
+            border-color: #0d6efd;
+        }
+
+        .radio-card input:checked + label {
+            border-color: #0d6efd;
+            background: #eaf2ff;
+            color: #0d6efd;
+        }
+
+        .start-btn {
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 576px) {
+            .content {
+                padding: 25px;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
+<div class="container">
+    <div class="card shadow-lg main-card">
 
-    <div class="card shadow-lg p-5">
+        <!-- HEADER -->
+        <div class="header text-center">
+            <h1>AI Interview Preparation Assistant</h1>
+            <p>Configure your personalized AI interview</p>
+        </div>
 
-        <h1 class="text-center text-primary">
-            AI Interview Preparation Assistant
-        </h1>
+        <!-- CONTENT -->
+        <div class="content">
 
-        <h3 class="text-center mb-4">
-            Interview Settings
-        </h3>
+            <!-- RESUME STATUS -->
+            {% if resume %}
+            <div class="resume-status">
+                <strong>✅ Resume uploaded successfully</strong>
+                <br>
+                <small>Your uploaded resume will be analyzed by Gemini AI to generate personalized interview questions.</small>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                ℹ️ Upload a resume file (.pdf, .txt) or paste your resume text below to generate tailored questions.
+            </div>
+            {% endif %}
 
-        <form action="/interview" method="POST">
+            <!-- INTERVIEW SETTINGS FORM WITH MULTIPART ENCTYPE -->
+            <form action="/settings" method="POST" enctype="multipart/form-data">
 
-            <input type="hidden" name="resume" value="{{ resume }}">
+                <!-- RESUME FILE UPLOAD -->
+                <div class="mb-4">
+                    <div class="section-title">📄 Upload Resume File</div>
+                    <input type="file" name="resume_file" class="form-control" accept=".pdf,.txt">
+                    <small class="text-muted">Upload your resume in PDF or TXT format.</small>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label"><b>Select Role</b></label>
+                <!-- RESUME TEXT AREA -->
+                <div class="mb-4">
+                    <div class="section-title">📝 Or Paste Resume Text</div>
+                    <textarea name="resume" class="form-control" rows="4" placeholder="Paste your resume content here...">{{ resume }}</textarea>
+                </div>
 
-                <select name="role" class="form-select">
-                    <option>Python Developer</option>
-                    <option>Java Developer</option>
-                    <option>AI Engineer</option>
-                    <option>Data Scientist</option>
-                    <option>Web Developer</option>
-                    <option>HR Interview</option>
-                </select>
+                <!-- ROLE SELECTION -->
+                <div class="mb-4">
+                    <div class="section-title">💼 Select Job Role</div>
+                    <select name="role" class="form-select" required>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Java Developer">Java Developer</option>
+                        <option value="AI Engineer">AI Engineer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="HR Interview">HR Interview</option>
+                    </select>
+                </div>
+
+                <!-- DIFFICULTY LEVEL -->
+                <div class="mb-4">
+                    <div class="section-title">🎯 Difficulty Level</div>
+                    <div class="radio-group">
+                        <div class="radio-card">
+                            <input type="radio" id="easy" name="level" value="Easy" checked>
+                            <label for="easy">
+                                🟢 Easy<br>
+                                <small>5 Questions</small>
+                            </label>
+                        </div>
+                        <div class="radio-card">
+                            <input type="radio" id="medium" name="level" value="Medium">
+                            <label for="medium">
+                                🟡 Medium<br>
+                                <small>8 Questions</small>
+                            </label>
+                        </div>
+                        <div class="radio-card">
+                            <input type="radio" id="hard" name="level" value="Hard">
+                            <label for="hard">
+                                🔴 Hard<br>
+                                <small>10 Questions</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERVIEW MODE -->
+                <div class="mb-4">
+                    <div class="section-title">🎤 Interview Mode</div>
+                    <div class="radio-group">
+                        <div class="radio-card">
+                            <input type="radio" id="textMode" name="mode" value="Text" checked>
+                            <label for="textMode">
+                                ⌨️ Text<br>
+                                <small>Type your answers</small>
+                            </label>
+                        </div>
+                        <div class="radio-card">
+                            <input type="radio" id="voiceMode" name="mode" value="Voice">
+                            <label for="voiceMode">
+                                🎤 Voice<br>
+                                <small>Speak your answers</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIMER -->
+                <div class="mb-4">
+                    <div class="section-title">⏱️ Answer Timer</div>
+                    <select name="timer" class="form-select" required>
+                        <option value="30">30 Seconds</option>
+                        <option value="60" selected>60 Seconds</option>
+                        <option value="90">90 Seconds</option>
+                    </select>
+                </div>
+
+                <!-- INFORMATION -->
+                <div class="info-box">
+                    <strong>🤖 How your AI interview works</strong>
+                    <ul class="mt-2 mb-0">
+                        <li>Gemini AI analyzes your uploaded resume.</li>
+                        <li>Questions are dynamically generated based on your skills & role.</li>
+                        <li>Difficulty determines the number of interview questions.</li>
+                        <li>Your answers are evaluated by AI with feedback & scoring.</li>
+                    </ul>
+                </div>
+
+                <!-- START BUTTON -->
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-success btn-lg start-btn">
+                        🚀 Start AI Interview
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- BACK BUTTON -->
+            <div class="text-center mt-3">
+                <a href="/dashboard" class="btn btn-outline-secondary">
+                    ← Back to Dashboard
+                </a>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label"><b>Difficulty</b></label><br>
-
-                <input type="radio" name="level" value="Easy" checked> Easy
-                <input type="radio" name="level" value="Medium"> Medium
-                <input type="radio" name="level" value="Hard"> Hard
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label"><b>Interview Mode</b></label><br>
-
-                <input type="radio" name="mode" value="Text" checked> Text
-                <input type="radio" name="mode" value="Voice"> Voice
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label"><b>Timer</b></label>
-
-                <select name="timer" class="form-select">
-                    <option value="30">30 Seconds</option>
-                    <option value="60">60 Seconds</option>
-                    <option value="90">90 Seconds</option>
-                </select>
-            </div>
-
-            <div class="d-grid">
-                <button class="btn btn-success btn-lg">
-                    Start Interview
-                </button>
-            </div>
-
-        </form>
-
+        </div>
     </div>
-
 </div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

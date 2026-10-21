@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Communication Coach</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #312e81 0%,
+                    #111827 35%,
+                    #070b18 100%
+                );
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: rgba(5, 8, 20, 0.88);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(10px);
+
+        }
+
+
+        .logo {
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+        }
+
+
+        .dashboard-btn {
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 9px 18px;
+
+            border: 1px solid #6366f1;
+
+            border-radius: 10px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .dashboard-btn:hover {
+
+            background: #6366f1;
+
+        }
+
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1050px;
+
+            margin: 35px auto;
+
+        }
+
+
+        .coach-card {
+
+            background:
+                rgba(17, 24, 39, 0.88);
+
+            border:
+                1px solid rgba(139,92,246,0.35);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.45);
+
+            backdrop-filter: blur(15px);
+
+        }
+
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .coach-header {
+
+            padding: 27px 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #9333ea
+                );
+
+        }
+
+
+        .coach-header h1 {
+
+            margin: 0 0 7px;
+
+            font-size: 28px;
+
+        }
+
+
+        .coach-header p {
+
+            margin: 0;
+
+            color: #eee;
+
+            font-size: 15px;
+
+        }
+
+
+
+        /* =====================================================
+           CHAT
+        ===================================================== */
+
+        .chat-box {
+
+            height: 470px;
+
+            overflow-y: auto;
+
+            padding: 25px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(15,23,42,0.96),
+                    rgba(10,15,30,0.96)
+                );
+
+        }
+
+
+        /* Scrollbar */
+
+        .chat-box::-webkit-scrollbar {
+
+            width: 8px;
+
+        }
+
+
+        .chat-box::-webkit-scrollbar-track {
+
+            background: #111827;
+
+        }
+
+
+        .chat-box::-webkit-scrollbar-thumb {
+
+            background: #4f46e5;
+
+            border-radius: 10px;
+
+        }
+
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .message-row {
+
+            display: flex;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .message-row.ai {
+
+            justify-content: flex-start;
+
+        }
+
+
+        .message-row.user {
+
+            justify-content: flex-end;
+
+        }
+
+
+        .message {
+
+            max-width: 72%;
+
+            padding: 13px 17px;
+
+            border-radius: 17px;
+
+            line-height: 1.5;
+
+            white-space: pre-wrap;
+
+            word-wrap: break-word;
+
+            font-size: 15px;
+
+        }
+
+
+        .ai .message {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #273449,
+                    #34445d
+                );
+
+            border:
+                1px solid rgba(129,140,248,0.25);
+
+            color: #f8fafc;
+
+            border-bottom-left-radius: 5px;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.18);
+
+        }
+
+
+        .user .message {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: white;
+
+            border-bottom-right-radius: 5px;
+
+            box-shadow:
+                0 5px 15px rgba(79,70,229,0.25);
+
+        }
+
+
+        .typing {
+
+            color: #cbd5e1;
+
+            font-style: italic;
+
+        }
+
+
+
+        /* =====================================================
+           INPUT AREA
+        ===================================================== */
+
+        .input-area {
+
+            padding: 20px;
+
+            background:
+                rgba(15,23,42,0.98);
+
+            border-top:
+                1px solid rgba(255,255,255,0.08);
+
+        }
+
+
+        .input-row {
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        textarea {
+
+            flex: 1;
+
+            resize: none;
+
+            height: 58px;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid #475569;
+
+            background: #111827;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+        }
+
+
+        textarea:focus {
+
+            border-color: #818cf8;
+
+            box-shadow:
+                0 0 0 2px rgba(99,102,241,0.2);
+
+        }
+
+
+        textarea::placeholder {
+
+            color: #94a3b8;
+
+        }
+
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        button {
+
+            border: none;
+
+            cursor: pointer;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+
+        .voice-btn {
+
+            width: 58px;
+
+            border-radius: 12px;
+
+            background: #ef4444;
+
+            color: white;
+
+            font-size: 22px;
+
+        }
+
+
+        .voice-btn:hover {
+
+            background: #dc2626;
+
+        }
+
+
+        .send-btn {
+
+            width: 90px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        .send-btn:hover {
+
+            opacity: 0.9;
+
+        }
+
+
+        .send-btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status {
+
+            min-height: 22px;
+
+            margin-top: 8px;
+
+            font-size: 13px;
+
+            color: #94a3b8;
+
+        }
+
+
+        .listening {
+
+            color: #f87171;
+
+            font-weight: bold;
+
+        }
+
+
+        .speaking {
+
+            color: #a78bfa;
+
+            font-weight: bold;
+
+        }
+
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ===================================================== */
+
+        .actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 8px;
+
+        }
+
+
+        .action-btn {
+
+            padding: 10px 17px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-size: 14px;
+
+        }
+
+
+        .result-btn {
+
+            background: #059669;
+
+        }
+
+
+        .clear-btn {
+
+            background: #dc2626;
+
+        }
+
+
+        .speak-btn {
+
+            background: #475569;
+
+        }
+
+
+        .action-btn:hover {
+
+            opacity: 0.85;
+
+        }
+
+
+
+        /* =====================================================
+           RESULT
+        ===================================================== */
+
+        .result-box {
+
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #202b46
+                );
+
+            border:
+                1px solid rgba(129,140,248,0.3);
+
+            color: #f8fafc;
+
+            line-height: 1.6;
+
+            white-space: pre-wrap;
+
+        }
+
+
+        .result-title {
+
+            color: #a78bfa;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 4%;
+
+            }
+
+
+            .container {
+
+                width: 96%;
+
+                margin: 15px auto;
+
+            }
+
+
+            .coach-header {
+
+                padding: 22px;
+
+            }
+
+
+            .coach-header h1 {
+
+                font-size: 23px;
+
+            }
+
+
+            .chat-box {
+
+                height: 430px;
+
+                padding: 16px;
+
+            }
+
+
+            .message {
+
+                max-width: 88%;
+
+            }
+
+
+            .input-row {
+
+                gap: 6px;
+
+            }
+
+
+            .voice-btn {
+
+                width: 50px;
+
+            }
+
+
+            .send-btn {
+
+                width: 75px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        🤖 AI Interview Assistant
+
+    </div>
+
+
+    <a
+        href="/dashboard"
+        class="dashboard-btn"
+    >
+        Dashboard
+    </a>
+
+</div>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<div class="container">
+
+    <div class="coach-card">
+
+
+        <!-- HEADER -->
+
+        <div class="coach-header">
+
+            <h1>
+
+                🗣️ AI Communication Coach
+
+            </h1>
+
+
+            <p>
+
+                Practice English communication for IT interviews
+
+            </p>
+
+        </div>
+
+
+
+        <!-- CHAT -->
+
+        <div
+            id="chatBox"
+            class="chat-box"
+        ></div>
+
+
+
+        <!-- INPUT -->
+
+        <div class="input-area">
+
+
+            <div class="input-row">
+
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Type your message..."
+                ></textarea>
+
+
+                <button
+                    class="voice-btn"
+                    onclick="startVoice()"
+                    title="Speak"
+                >
+                    🎤
+                </button>
+
+
+                <button
+                    id="sendButton"
+                    class="send-btn"
+                    onclick="sendMessage()"
+                >
+                    Send
+                </button>
+
+            </div>
+
+
+            <div
+                id="voiceStatus"
+                class="status"
+            ></div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+
+                <button
+                    class="action-btn result-btn"
+                    onclick="getResult()"
+                >
+                    📊 View Result
+                </button>
+
+
+                <button
+                    class="action-btn clear-btn"
+                    onclick="clearChat()"
+                >
+                    🗑️ Clear
+                </button>
+
+
+                <button
+                    class="action-btn speak-btn"
+                    onclick="speakLastAIMessage()"
+                >
+                    🔊 Speak AI Reply
+                </button>
+
+            </div>
+
+
+
+            <!-- RESULT -->
+
+            <div
+                id="resultBox"
+                class="result-box"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+// ============================================================
+// VARIABLES
+// ============================================================
+
+const chatBox =
+    document.getElementById("chatBox");
+
+const messageInput =
+    document.getElementById("messageInput");
+
+const sendButton =
+    document.getElementById("sendButton");
+
+const voiceStatus =
+    document.getElementById("voiceStatus");
+
+const resultBox =
+    document.getElementById("resultBox");
+
+
+let lastAIMessage = "";
+
+let welcomeSpoken = false;
+
+
+
+// ============================================================
+// WELCOME MESSAGE
+// ============================================================
+
+const welcomeMessage =
+    "👋 Hi! I'm your AI Communication Coach.\n\n" +
+    "Let's practice your English communication.\n\n" +
+    "Tell me about yourself.";
+
+
+addMessage(
+    welcomeMessage,
+    "ai"
+);
+
+
+
+// ============================================================
+// ADD MESSAGE
+// ============================================================
+
+function addMessage(message, sender) {
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "message-row " + sender;
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "message";
+
+    bubble.textContent =
+        message;
+
+    row.appendChild(bubble);
+
+    chatBox.appendChild(row);
+
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
+}
+
+
+
+// ============================================================
+// AI VOICE
+// ============================================================
+
+function speakText(text) {
+
+    if (!text || !text.trim()) {
+        return;
+    }
+
+
+    if (!("speechSynthesis" in window)) {
+
+        voiceStatus.textContent =
+            "AI voice is not supported in this browser.";
+
+        return;
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+
+    speech.lang =
+        "en-IN";
+
+
+    speech.rate =
+        1.0;
+
+
+    speech.pitch =
+        1.0;
+
+
+    speech.volume =
+        1.0;
+
+
+    const voices =
+        window.speechSynthesis.getVoices();
+
+
+    let voice =
+        voices.find(
+            v => v.lang === "en-IN"
+        );
+
+
+    if (!voice) {
+
+        voice =
+            voices.find(
+                v => v.lang.startsWith("en")
+            );
+
+    }
+
+
+    if (voice) {
+
+        speech.voice =
+            voice;
+
+    }
+
+
+    speech.onstart =
+        function() {
+
+            voiceStatus.textContent =
+                "🔊 AI is speaking...";
+
+            voiceStatus.className =
+                "status speaking";
+
+        };
+
+
+    speech.onend =
+        function() {
+
+            voiceStatus.textContent =
+                "AI finished speaking.";
+
+            voiceStatus.className =
+                "status";
+
+        };
+
+
+    speech.onerror =
+        function(error) {
+
+            console.log(
+                "Speech error:",
+                error
+            );
+
+            voiceStatus.textContent =
+                "AI voice could not be played.";
+
+            voiceStatus.className =
+                "status";
+
+        };
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+
+// ============================================================
+// WELCOME VOICE
+// ============================================================
+
+function speakWelcome() {
+
+    if (welcomeSpoken) {
+        return;
+    }
+
+
+    welcomeSpoken = true;
+
+
+    speakText(
+        "Hi! I'm your AI Communication Coach. " +
+        "Let's practice your English communication. " +
+        "Tell me about yourself."
+    );
+
+}
+
+
+
+// ============================================================
+// PAGE LOAD
+// ============================================================
+
+window.addEventListener(
+    "load",
+    function() {
+
+        setTimeout(
+            function() {
+
+                speakWelcome();
+
+            },
+            800
+        );
+
+    }
+);
+
+
+
+// ============================================================
+// CHROME AUTOPLAY FALLBACK
+// ============================================================
+
+document.addEventListener(
+    "click",
+    function() {
+
+        speakWelcome();
+
+    },
+    {
+        once: true
+    }
+);
+
+
+
+// ============================================================
+// SEND MESSAGE
+// ============================================================
+
+async function sendMessage() {
+
+
+    const message =
+        messageInput.value.trim();
+
+
+    if (!message) {
+        return;
+    }
+
+
+    addMessage(
+        message,
+        "user"
+    );
+
+
+    messageInput.value =
+        "";
+
+
+    sendButton.disabled =
+        true;
+
+
+    sendButton.textContent =
+        "Thinking...";
+
+
+    // Typing indicator
+
+    const typing =
+        document.createElement("div");
+
+    typing.className =
+        "message-row ai";
+
+    typing.id =
+        "typingMessage";
+
+    typing.innerHTML = `
+        <div class="message typing">
+            🤖 AI is thinking...
+        </div>
+    `;
+
+    chatBox.appendChild(
+        typing
+    );
+
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
+
+
+
+    try {
+
+
+        // ====================================================
+        // IMPORTANT:
+        // Correct Flask endpoint
+        // ====================================================
+
+        const response =
+            await fetch(
+                "/communication_chat",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        message: message
+
+                    })
+
+                }
+            );
+
+
+        const typingElement =
+            document.getElementById(
+                "typingMessage"
+            );
+
+
+        if (typingElement) {
+
+            typingElement.remove();
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            addMessage(
+
+                data.reply ||
+                "Sorry, something went wrong.",
+
+                "ai"
+
+            );
+
+            return;
+        }
+
+
+        const reply =
+            data.reply ||
+            "Sorry, I could not understand that.";
+
+
+        lastAIMessage =
+            reply;
+
+
+        addMessage(
+            reply,
+            "ai"
+        );
+
+
+        // Automatic AI voice
+
+        speakText(
+            reply
+        );
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(
+            "Communication error:",
+            error
+        );
+
+
+        const typingElement =
+            document.getElementById(
+                "typingMessage"
+            );
+
+
+        if (typingElement) {
+
+            typingElement.remove();
+
+        }
+
+
+        addMessage(
+            "Sorry, I couldn't connect to the AI right now. Please try again.",
+            "ai"
+        );
+
+
+        voiceStatus.textContent =
+            "❌ AI connection error.";
+
+    }
+
+
+    finally {
+
+        sendButton.disabled =
+            false;
+
+        sendButton.textContent =
+            "Send";
+
+    }
+
+}
+
+
+
+// ============================================================
+// ENTER KEY
+// ============================================================
+
+messageInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+
+// ============================================================
+// USER SPEECH INPUT
+// ============================================================
+
+function startVoice() {
+
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if (!SpeechRecognition) {
+
+        voiceStatus.textContent =
+            "Voice recognition is not supported.";
+
+        return;
+
+    }
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "en-IN";
+
+
+    recognition.interimResults =
+        false;
+
+
+    recognition.continuous =
+        false;
+
+
+    voiceStatus.textContent =
+        "🎤 Listening...";
+
+
+    voiceStatus.className =
+        "status listening";
+
+
+    recognition.start();
+
+
+    recognition.onresult =
+        function(event) {
+
+            const transcript =
+                event.results[0][0].transcript;
+
+
+            messageInput.value =
+                transcript;
+
+
+            voiceStatus.textContent =
+                "Voice captured. Click Send.";
+
+
+            voiceStatus.className =
+                "status";
+
+        };
+
+
+    recognition.onerror =
+        function(event) {
+
+            console.log(
+                "Voice recognition error:",
+                event.error
+            );
+
+
+            voiceStatus.textContent =
+                "Voice error: " +
+                event.error;
+
+
+            voiceStatus.className =
+                "status";
+
+        };
+
+
+    recognition.onend =
+        function() {
+
+            if (
+                voiceStatus.classList
+                    .contains("listening")
+            ) {
+
+                voiceStatus.textContent =
+                    "";
+
+                voiceStatus.className =
+                    "status";
+
+            }
+
+        };
+
+}
+
+
+
+// ============================================================
+// SPEAK LAST AI MESSAGE
+// ============================================================
+
+function speakLastAIMessage() {
+
+
+    if (!lastAIMessage) {
+
+        alert(
+            "There is no AI reply to speak yet."
+        );
+
+        return;
+
+    }
+
+
+    speakText(
+        lastAIMessage
+    );
+
+}
+
+
+
+// ============================================================
+// VIEW RESULT / EVALUATION
+// ============================================================
+
+async function getResult() {
+
+
+    resultBox.style.display =
+        "block";
+
+
+    resultBox.innerHTML =
+        "⏳ AI is evaluating your communication...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/communication_result",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            resultBox.innerHTML =
+                "❌ Evaluation failed.";
+
+            return;
+
+        }
+
+
+        resultBox.innerHTML =
+            `
+            <div class="result-title">
+                📊 Communication Evaluation
+            </div>
+
+            <br>
+
+            ${escapeHtml(
+                data.feedback ||
+                "No feedback available."
+            )}
+            `;
+
+
+        resultBox.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Evaluation error:",
+            error
+        );
+
+
+        resultBox.innerHTML =
+            "❌ Unable to connect to AI for evaluation.";
+
+    }
+
+}
+
+
+
+// ============================================================
+// CLEAR CHAT
+// ============================================================
+
+async function clearChat() {
+
+
+    if (
+        !confirm(
+            "Are you sure you want to clear the conversation?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/communication/clear",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        if (response.ok) {
+
+
+            // Stop voice
+
+            if (
+                "speechSynthesis" in window
+            ) {
+
+                window.speechSynthesis.cancel();
+
+            }
+
+
+            chatBox.innerHTML =
+                "";
+
+
+            addMessage(
+                welcomeMessage,
+                "ai"
+            );
+
+
+            lastAIMessage =
+                "";
+
+
+            welcomeSpoken =
+                false;
+
+
+            resultBox.style.display =
+                "none";
+
+
+            resultBox.innerHTML =
+                "";
+
+
+            voiceStatus.textContent =
+                "";
+
+
+            setTimeout(
+                function() {
+
+                    speakWelcome();
+
+                },
+                500
+            );
+
+        }
+
+    }
+
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+
+// ============================================================
+// ESCAPE HTML
+// ============================================================
+
+function escapeHtml(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text;
+
+    return div.innerHTML
+        .replace(/\n/g, "<br>");
+
+}
+
+
+
+// ============================================================
+// LOAD VOICES
+// ============================================================
+
+if (
+    "speechSynthesis" in window
+) {
+
+    window.speechSynthesis.onvoiceschanged =
+        function() {
+
+            window.speechSynthesis
+                .getVoices();
+
+        };
+
+}
+
+</script>
+
+
+</body>
+
+</html>
