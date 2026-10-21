@@ -2,3 +2,4 @@ Flask
 gunicorn
 PyPDF2
 google-genai
+python-dotenv
